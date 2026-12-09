@@ -4,128 +4,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>日本旅遊景點探索</title>
-
-<!-- Leaflet 地圖套件 -->
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<title>手機結構介紹</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
 body {
-    margin: 0;
     font-family: "Microsoft JhengHei", sans-serif;
-    background: #f4f6fa;
-    color: #293548;
+    background: #f1f4f8;
+    margin: 0;
+    color: #263445;
 }
 
 header {
-    background: linear-gradient(120deg,#263c59,#507da5);
+    background: #243b55;
     color: white;
     text-align: center;
-    padding: 40px 15px;
-}
-
-header h1 {
-    font-size: 32px;
-    margin: 0 0 12px;
+    padding: 30px;
 }
 
 .container {
-    max-width: 1150px;
-    margin: auto;
-    padding: 25px 18px;
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 20px;
 }
 
-.section-title {
-    border-left: 5px solid #3498db;
-    padding-left: 12px;
-    margin: 30px 0 18px;
+h2 {
+    color: #243b55;
 }
 
 .intro {
     background: white;
-    padding: 22px;
+    padding: 20px;
     border-radius: 12px;
-    line-height: 1.9;
+    line-height: 1.8;
 }
 
-#map {
-    height: 520px;
-    width: 100%;
-    border-radius: 15px;
-    box-shadow: 0 3px 12px #0002;
-    z-index: 1;
+.phone {
+    width: 190px;
+    height: 360px;
+    background: #222;
+    border: 7px solid #555;
+    border-radius: 28px;
+    margin: 25px auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.map-tip {
-    color: #68778b;
-    font-size: 14px;
-    margin: 10px 0 20px;
+.screen {
+    width: 170px;
+    height: 330px;
+    background: linear-gradient(135deg,#62c6f2,#5265c9);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    font-size: 20px;
 }
 
-.cards {
+.camera {
+    position: absolute;
+    top: 10px;
+    width: 35px;
+    height: 7px;
+    background: #111;
+    border-radius: 10px;
+}
+
+.parts {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
     gap: 18px;
+    margin-top: 20px;
 }
 
 .card {
     background: white;
     padding: 20px;
     border-radius: 12px;
-    box-shadow: 0 3px 10px #0001;
-    transition: .2s;
-}
-
-.card:hover {
-    transform: translateY(-4px);
+    border-left: 5px solid #3498db;
+    box-shadow: 0 3px 8px #0001;
 }
 
 .card h3 {
-    color: #286a9c;
-    margin-top: 0;
-}
-
-.card p {
-    line-height: 1.7;
-    color: #566477;
-}
-
-.card button {
-    background: #347fb5;
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.card button:hover {
-    background: #245a83;
+    color: #2471a3;
 }
 
 footer {
     text-align: center;
-    background: #263c59;
-    color: white;
-    padding: 22px;
-    margin-top: 35px;
-}
-
-@media(max-width:600px) {
-    header h1 {
-        font-size: 25px;
-    }
-
-    #map {
-        height: 400px;
-    }
+    padding: 20px;
+    color: #777;
 }
 </style>
 </head>
@@ -133,211 +103,105 @@ footer {
 <body>
 
 <header>
-    <h1>🇯🇵 日本旅遊景點探索</h1>
-    <p>探索日本各地特色文化、美食與自然風景</p>
+    <h1>📱 手機結構介紹</h1>
+    <p>認識智慧型手機的內部組成與運作原理</p>
 </header>
 
 <div class="container">
 
-    <section class="intro">
-        <h2 class="section-title">日本旅遊簡介</h2>
-        <p>
-            日本是一個結合傳統文化與現代科技的國家，
-            從北方北海道的雪景，到東京的繁華都市，
-            再到京都的古老寺廟，以及沖繩的美麗海灘，
-            每個地區都有不同的特色。
-        </p>
-        <p>
-            本網站整理七個熱門旅遊地點，
-            透過互動地圖了解各地位置及旅遊特色。
-        </p>
-    </section>
-
-    <h2 class="section-title">🗺️ 日本景點地圖</h2>
-    <p class="map-tip">
-        提示：點選地圖上的標記，可以查看景點簡介。
-        也可以使用滑鼠縮放地圖。
+<section class="intro">
+    <h2>一、什麼是智慧型手機？</h2>
+    <p>
+        智慧型手機是一種結合通訊、運算、攝影、
+        網路及多媒體功能的電子設備。
+        它由多種電子零件組成，透過作業系統控制，
+        讓使用者能夠進行通話、上網、拍照及執行應用程式。
     </p>
+</section>
 
-    <div id="map"></div>
+<section>
+    <h2>二、手機外觀結構</h2>
+    <div class="phone">
+        <div class="camera"></div>
+        <div class="screen">
+            智慧型手機<br>觸控螢幕
+        </div>
+    </div>
+</section>
 
-    <h2 class="section-title">📍 日本七大熱門景點</h2>
+<section>
+    <h2>三、手機內部主要零件</h2>
 
-    <div class="cards">
+    <div class="parts">
 
         <div class="card">
-            <h3>❄️ 1. 北海道札幌</h3>
-            <p>
-                日本北部的熱門旅遊城市，
-                以雪祭、滑雪、海鮮及特色拉麵聞名。
-            </p>
-            <p><b>推薦：</b>大通公園、札幌時計台、小樽運河。</p>
-            <button onclick="showPlace('sapporo')">查看地圖位置</button>
+            <h3>🧠 1. 處理器（CPU）</h3>
+            <p>手機的運算核心，負責執行指令、處理資料及控制各項功能。</p>
         </div>
 
         <div class="card">
-            <h3>🏙️ 2. 東京</h3>
-            <p>
-                日本首都，融合現代建築、
-                購物商圈與傳統文化。
-            </p>
-            <p><b>推薦：</b>東京鐵塔、淺草寺、澀谷十字路口。</p>
-            <button onclick="showPlace('tokyo')">查看地圖位置</button>
+            <h3>💾 2. 記憶體（RAM）</h3>
+            <p>暫時儲存正在執行的程式與資料，讓手機能同時執行多項工作。</p>
         </div>
 
         <div class="card">
-            <h3>🗻 3. 富士山</h3>
-            <p>
-                日本最具代表性的自然地標，
-                也是日本最高的山。
-            </p>
-            <p><b>推薦：</b>河口湖、新倉山淺間公園、富士五湖。</p>
-            <button onclick="showPlace('fuji')">查看地圖位置</button>
+            <h3>📦 3. 儲存裝置（ROM）</h3>
+            <p>用來保存照片、影片、應用程式及作業系統等資料。</p>
         </div>
 
         <div class="card">
-            <h3>⛩️ 4. 京都</h3>
-            <p>
-                日本歷史文化重鎮，
-                擁有許多古老寺廟、神社及日式建築。
-            </p>
-            <p><b>推薦：</b>清水寺、伏見稻荷大社、金閣寺。</p>
-            <button onclick="showPlace('kyoto')">查看地圖位置</button>
+            <h3>🔋 4. 電池</h3>
+            <p>提供手機運作所需的電力，常見為鋰離子或鋰聚合物電池。</p>
         </div>
 
         <div class="card">
-            <h3>🍜 5. 大阪</h3>
-            <p>
-                以美食、購物與熱鬧街道聞名，
-                是日本非常受歡迎的旅遊城市。
-            </p>
-            <p><b>推薦：</b>大阪城、道頓堀、環球影城。</p>
-            <button onclick="showPlace('osaka')">查看地圖位置</button>
+            <h3>🖥️ 5. 顯示螢幕</h3>
+            <p>顯示文字、圖片及影片，並透過觸控技術接收使用者操作。</p>
         </div>
 
         <div class="card">
-            <h3>🏯 6. 廣島</h3>
-            <p>
-                具有重要歷史意義的城市，
-                也有美麗的海島及自然景觀。
-            </p>
-            <p><b>推薦：</b>和平紀念公園、宮島、嚴島神社。</p>
-            <button onclick="showPlace('hiroshima')">查看地圖位置</button>
+            <h3>📷 6. 攝影鏡頭</h3>
+            <p>利用影像感測器接收光線，將影像轉換成數位資料。</p>
         </div>
 
         <div class="card">
-            <h3>🏝️ 7. 沖繩</h3>
-            <p>
-                日本南方的度假勝地，
-                擁有美麗海灘、珊瑚礁及獨特琉球文化。
-            </p>
-            <p><b>推薦：</b>美麗海水族館、國際通、古宇利島。</p>
-            <button onclick="showPlace('okinawa')">查看地圖位置</button>
+            <h3>📡 7. 通訊模組</h3>
+            <p>負責行動網路、Wi-Fi、藍牙及 GPS 等無線通訊功能。</p>
+        </div>
+
+        <div class="card">
+            <h3>🔊 8. 喇叭與麥克風</h3>
+            <p>喇叭負責輸出聲音，麥克風負責接收語音及環境聲音。</p>
+        </div>
+
+        <div class="card">
+            <h3>🔌 9. 主機板</h3>
+            <p>連接手機內部各種零件，負責電力分配與訊號傳輸。</p>
         </div>
 
     </div>
+</section>
 
-    <section class="intro" style="margin-top:30px">
-        <h2>✈️ 日本旅遊小建議</h2>
-        <ul>
-            <li>春季：適合欣賞櫻花。</li>
-            <li>夏季：適合前往北海道及沖繩。</li>
-            <li>秋季：適合欣賞京都、奈良的楓葉。</li>
-            <li>冬季：適合前往北海道體驗雪景與滑雪。</li>
-        </ul>
-    </section>
+<section class="intro" style="margin-top:25px;">
+    <h2>四、手機運作原理</h2>
+    <p>
+        當使用者觸碰螢幕時，觸控感測器會偵測操作位置，
+        再將訊號傳送給處理器。
+        處理器執行相應指令，並透過記憶體及其他硬體元件
+        完成工作，最後由螢幕顯示結果。
+    </p>
+    <p>
+        簡單流程：<br>
+        使用者操作 → 觸控感測器 → CPU處理 →
+        記憶體協助運算 → 螢幕顯示結果
+    </p>
+</section>
 
 </div>
 
 <footer>
-    日本旅遊景點探索網站 | Japan Travel Guide
+    手機結構基礎介紹 | HTML 教學展示
 </footer>
-
-<script>
-
-// 建立日本地圖
-const map = L.map('map').setView([36.2, 138.2], 5);
-
-// 載入 OpenStreetMap 地圖
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap contributors',
-    maxZoom: 18
-}).addTo(map);
-
-// 景點資料
-const places = {
-    sapporo: {
-        name: "北海道札幌",
-        coords: [43.0618, 141.3545],
-        desc: "雪祭、滑雪、海鮮與北海道美食。"
-    },
-    tokyo: {
-        name: "東京",
-        coords: [35.6762, 139.6503],
-        desc: "東京鐵塔、淺草寺、澀谷等熱門景點。"
-    },
-    fuji: {
-        name: "富士山",
-        coords: [35.3606, 138.7274],
-        desc: "日本最高峰，著名的自然景觀。"
-    },
-    kyoto: {
-        name: "京都",
-        coords: [35.0116, 135.7681],
-        desc: "清水寺、金閣寺及伏見稻荷大社。"
-    },
-    osaka: {
-        name: "大阪",
-        coords: [34.6937, 135.5023],
-        desc: "大阪城、道頓堀及日本特色美食。"
-    },
-    hiroshima: {
-        name: "廣島",
-        coords: [34.3853, 132.4553],
-        desc: "和平紀念公園及宮島嚴島神社。"
-    },
-    okinawa: {
-        name: "沖繩",
-        coords: [26.2124, 127.6809],
-        desc: "美麗海水族館、海灘及琉球文化。"
-    }
-};
-
-// 儲存地圖標記
-const markers = {};
-
-// 建立所有景點標記
-Object.keys(places).forEach(key => {
-
-    const place = places[key];
-
-    const marker = L.marker(place.coords).addTo(map);
-
-    marker.bindPopup(
-        `<b>${place.name}</b><br>${place.desc}`
-    );
-
-    markers[key] = marker;
-});
-
-// 點選卡片後移動地圖
-function showPlace(key) {
-
-    const place = places[key];
-
-    map.flyTo(place.coords, 10, {
-        duration: 1.2
-    });
-
-    markers[key].openPopup();
-
-    document.getElementById('map').scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-    });
-}
-
-</script>
 
 </body>
 </html>
